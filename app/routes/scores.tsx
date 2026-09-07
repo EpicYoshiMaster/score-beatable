@@ -1,13 +1,15 @@
 import type { ClearState, Difficulty, Grade, Modifier, SongType } from "~/types";
-import { getCombinedHighScore, getCompletionRating, getTotalSongRating, getUnplayedArcadeCharts } from "../utils/ratings";
+import { getCombinedHighScore, getUnplayedArcadeCharts } from "../utils/ratings";
 import { useMemo, useState } from "react";
 import Result from "../components/Result";
 import useListState from "../hooks/useListState";
 import { toHeaderCase } from "js-convert-case";
 import { SORT_METHODS } from "../utils/sort";
 import { useLayoutContext } from "~/hooks/useLayoutContext";
-import { Button, Rating, Select } from "~/components/common";
+import { Button, Select } from "~/components/common";
 import { Filter } from "~/components/Filter";
+import TotalRating from "~/components/TotalRating";
+import { formatScore } from "~/utils/format";
 
 const TOGGLEABLE_MODIFIERS: Modifier[] = ['None', 'HalfTime', 'DoubleTime', 'Not-Critical', 'Critical'];
 const TOGGLEABLE_DIFFICULTIES: Difficulty[] = ['Beginner', 'Easy', 'Normal', 'Hard', 'UNBEATABLE', 'Star'];
@@ -59,26 +61,12 @@ const Scores: React.FC = () => {
 		return getCombinedHighScore(relevantScores);
 	}, [relevantScores]);
 
-	const completionRating = useMemo(() => {
-		return getCompletionRating(scores);
-	}, [scores]);
-
-	const songRating = useMemo(() => {
-		return getTotalSongRating(scores);
-	}, [scores]);
-
-	const playerRating = useMemo(() => {
-		return completionRating + songRating;
-	}, [completionRating, songRating]);
-
 	return (
 		<div className="scores">
 			<div className="scores__highScore">
-				{`Total High Score: ${combinedHighScore}`}
+				{`Total High Score: ${formatScore(combinedHighScore)}`}
 			</div>
-			<div className="common__rating common__rating-total">
-				<Rating value={completionRating} /> + <Rating value={songRating} /> = <Rating value={playerRating} />
-			</div>
+			<TotalRating results={scores} />
 			<div className="scores__filters">
 				<Filter options={TOGGLEABLE_SONG_TYPES} title="Song Type Filter" selected={shownSongTypes} toggleItem={toggleSongType}  />
 				<Filter options={TOGGLEABLE_MODIFIERS} title="Modifier Filter" selected={shownModifiers} toggleItem={toggleModifier}  />
@@ -94,7 +82,7 @@ const Scores: React.FC = () => {
 							<option key={method.name} value={index}>{method.name}</option>
 						))}
 					</Select>
-					<Button className="filter__item filter__control" selected={reversePrimary} onClick={() => setReversePrimary(!reversePrimary)}>Reverse?</Button>
+					<Button className="filter__control" selected={reversePrimary} onClick={() => setReversePrimary(!reversePrimary)}>Reverse?</Button>
 				</fieldset>
 				<fieldset className="filter">
 					<legend className="common__label" aria-label="Secondary Sort">[secondary_sort]</legend>
@@ -103,7 +91,7 @@ const Scores: React.FC = () => {
 							<option key={method.name} value={index}>{method.name}</option>
 						))}
 					</Select>
-					<Button className="filter__item filter__control" selected={reverseSecondary} onClick={() => setReverseSecondary(!reverseSecondary)}>Reverse?</Button>
+					<Button className="filter__control" selected={reverseSecondary} onClick={() => setReverseSecondary(!reverseSecondary)}>Reverse?</Button>
 				</fieldset>
 			</div>
 			<div className="scores__grid">
