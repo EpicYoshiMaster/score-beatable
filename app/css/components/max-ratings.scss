@@ -1,0 +1,44 @@
+.max-ratings {
+	margin: 1rem 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	gap: 0.5rem;
+
+	&__title {
+		font-size: 2rem;
+		font-family: var(--font-rubik-black);
+		font-weight: 900;
+		text-align: start;
+		text-transform: uppercase;
+		text-wrap: nowrap;
+		color: var(--primary);
+	}
+
+	&__row {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-evenly;
+		width: 100%;
+		gap: 1rem;
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	&__name {
+		padding-left: 0.25rem;
+		font-size: 1rem;
+		font-family: var(--font-rubik-black);
+		font-weight: 900;
+		text-align: start;
+		text-transform: uppercase;
+		text-wrap: nowrap;
+		color: var(--rating);
+	}
+}
