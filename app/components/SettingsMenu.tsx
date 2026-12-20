@@ -95,7 +95,7 @@ const SettingsMenu: React.FC<SettingsMenuProps> = ({ isOpen, globalSettings, upd
 						Select how to display <span className="settings-menu__bold">Star Ratings</span> for individual results throughout the website.<br />
 						<span className="settings-menu__bold">Averaged</span> is the number you would see in-game, it's the averaged out numerical contribution of this result to your final rating.<br />
 						<span className="settings-menu__bold">Total</span> is what's stored internally, it's the raw rating value this result was worth.<br />
-						<span className="settings-menu__bold">Proper</span> sums <span className="settings-menu__bold">Total</span> plus <span className="settings-menu__bold">Max Completion</span>, it's your final rating if this were the only result that counted.
+						<span className="settings-menu__bold">Proper</span> sums <span className="settings-menu__bold">Total</span> plus <span className="settings-menu__bold">Total Completion</span>, it's your final rating if this were the only result that counted.
 					</p>
 
 					<Label noSlash htmlFor="paletteIndex" className="settings-menu__label">palette</Label>

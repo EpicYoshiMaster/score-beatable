@@ -23,7 +23,7 @@ const TotalRating: React.FC<TotalRatingProps> = ({ results }) => {
 	return (
 		<div className="common__rating total-rating">
 			<div className="total-rating__rating-item">
-				<div className="total-rating__rating-name">Max Completion</div>
+				<div className="total-rating__rating-name">Total Completion</div>
 				<Rating value={completionRating} />
 			</div>
 			<div className="total-rating__row">

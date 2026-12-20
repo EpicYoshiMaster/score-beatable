@@ -1,5 +1,5 @@
 import type { AccuracyRange, DisplayThreshold } from "~/types";
-import { buildRatingTable } from "../utils/ratings";
+import { buildRatingTable, MAX_COMPLETION_RATING } from "../utils/ratings";
 import { useMemo, useState } from "react";
 import { formatResultRating, getDisplayedRating } from "../utils/format";
 import { useLayoutContext } from "~/hooks/useLayoutContext";
@@ -38,7 +38,15 @@ const RatingsInfo: React.FC = () => {
 
 	return (
 		<div className="ratings-info">
-			<p>Explain how Max Completion works</p>
+			<p>
+				Total Completion takes your Best-For-Hardest Accuracies 
+				(ex. say you played an UNBEATABLE difficulty chart with an accuracy of 95.0% and on the same song, played Normal with an accuracy of 93.0%, 
+				the accuracy used would be the harder one, 95.0%. This also applies if you hadn't played a lower chart difficulty in question.)
+				and exponentiates them onto a value of {MAX_COMPLETION_RATING} / The Total Number of Arcade Charts.
+
+				Oddly enough, the way this formula works means that you actually get a higher Total Completion from Worse accuracies on songs.
+				This value is capped at {MAX_COMPLETION_RATING}.
+				</p>
 			<MaxRatings />
 			<input
 				id="threshold"
