@@ -1,4 +1,4 @@
-// Based on Ratings as of 2.2.1 (PlayerStatsHelper.cs)
+// Based on Ratings as of 2.7.1 (PlayerStatsHelper.cs)
 import type { AccuracyRange, HeaderRow, HighScoreEntry, HighScoreResult, SongEntry, TableRow } from "~/types";
 import songs from "~/data/songs.json";
 import { difficultyToNumber, sortResultsByLevel, sortResultsByRating } from "./sort";
