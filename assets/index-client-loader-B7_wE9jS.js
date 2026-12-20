@@ -1,0 +1,1 @@
+import{E as e}from"./utils-BEiw70SB.js";async function t(){throw e(`/scores`)}export{t as clientLoader};
